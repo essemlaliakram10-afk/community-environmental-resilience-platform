@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Community Environmental Resilience Platform</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main id="login-view" class="login-shell">
+      <section class="login-panel">
+        <div class="brand-mark">IR</div>
+        <h1>Ifrane Resilience Platform</h1>
+        <form id="login-form" class="form-stack">
+          <label>
+            Email
+            <input id="email" type="email" value="admin@ifrane.ma" required />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" value="admin123" required />
+          </label>
+          <button type="submit" class="primary-button">Login</button>
+          <p id="login-error" class="error-text"></p>
+        </form>
+      </section>
+    </main>
+
+    <main id="app-view" class="app-shell hidden">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-row">
+            <div class="brand-mark small">IR</div>
+            <div>
+              <strong>Ifrane</strong>
+              <span>Resilience</span>
+            </div>
+          </div>
+          <nav class="nav-list" aria-label="Main navigation">
+            <button class="nav-item active" data-view="dashboard">Dashboard</button>
+            <button class="nav-item" data-view="compare">Comparison</button>
+            <button class="nav-item" data-view="resources">Resources</button>
+            <button class="nav-item" data-view="alerts">Alerts</button>
+            <button class="nav-item" data-view="data-entry">Add Data</button>
+          </nav>
+        </div>
+        <button id="logout-button" class="ghost-button">Logout</button>
+      </aside>
+
+      <section class="content-shell">
+        <header class="topbar">
+          <div>
+            <h2 id="page-title">Dashboard</h2>
+            <p id="page-subtitle">Ifrane region monitoring</p>
+          </div>
+          <div class="region-pill">Region: Ifrane</div>
+        </header>
+
+        <section id="dashboard" class="view-section">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Current Period</span>
+              <strong id="dash-period">-</strong>
+            </article>
+            <article class="metric-card">
+              <span>Rainfall</span>
+              <strong id="dash-rainfall">-</strong>
+              <small id="dash-rainfall-trend">-</small>
+            </article>
+            <article class="metric-card">
+              <span>Snowfall</span>
+              <strong id="dash-snowfall">-</strong>
+              <small id="dash-snowfall-trend">-</small>
+            </article>
+            <article class="metric-card danger">
+              <span>Active Alerts</span>
+              <strong id="dash-alerts">-</strong>
+            </article>
+          </div>
+
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Summary Insights</h3>
+              </div>
+              <ul id="dash-insights" class="insight-list"></ul>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Recent Data</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Rainfall</th>
+                      <th>Snowfall</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-data-table"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel resource-trends-panel">
+            <div class="panel-heading">
+              <h3>Resource Trends</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Resource</th>
+                    <th>Latest</th>
+                    <th>Change</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-resource-trends"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="compare" class="view-section hidden">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Data Comparison</h3>
+              <form id="compare-form" class="inline-form">
+                <select id="compare-month" aria-label="Month"></select>
+                <input id="compare-year" type="number" min="2016" max="2100" value="2026" aria-label="Year" />
+                <button type="submit" class="primary-button compact">Compare</button>
+              </form>
+            </div>
+            <div id="comparison-result" class="comparison-layout"></div>
+          </section>
+        </section>
+
+        <section id="resources" class="view-section hidden">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Resource Management</h3>
+              <button id="refresh-resources" class="secondary-button">Refresh</button>
+            </div>
+
+            <form id="resource-form" class="resource-form">
+              <input id="resource-id" type="hidden" />
+              <label>
+                Name
+                <input id="resource-name" type="text" placeholder="Water reserve" required />
+              </label>
+              <label>
+                Value
+                <input id="resource-value" type="number" step="0.01" min="0" required />
+              </label>
+              <label>
+                Unit
+                <input id="resource-unit" type="text" placeholder="tons, m3, kg" />
+              </label>
+              <label>
+                Year
+                <input id="resource-year" type="number" min="1900" max="2100" required />
+              </label>
+              <label>
+                Month
+                <select id="resource-month" aria-label="Month">
+                  <option value="">Yearly</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button id="resource-submit" type="submit" class="primary-button">Save Resource</button>
+                <button id="resource-cancel" type="button" class="secondary-button hidden">Cancel</button>
+              </div>
+            </form>
+            <p id="resource-message" class="success-text"></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Resource History</h3>
+              <select id="resource-select" aria-label="Select resource"></select>
+            </div>
+            <div id="resource-chart" class="resource-chart"></div>
+            <div class="table-wrap trend-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Period</th>
+                    <th>Value</th>
+                    <th>Change</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody id="resource-history-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>All Resource Entries</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Resource</th>
+                    <th>Period</th>
+                    <th>Value</th>
+                    <th>Unit</th>
+                    <th>Timestamp</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="resources-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="alerts" class="view-section hidden">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Alerts</h3>
+              <div class="button-row">
+                <button id="show-active-alerts" class="secondary-button">Active</button>
+                <button id="show-all-alerts" class="secondary-button">All</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="alerts-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="data-entry" class="view-section hidden">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Add Environmental Data</h3>
+            </div>
+            <form id="data-form" class="data-form">
+              <label>
+                Date
+                <input id="data-date" type="date" required />
+              </label>
+              <label>
+                Rainfall mm
+                <input id="data-rainfall" type="number" step="0.1" min="0" required />
+              </label>
+              <label>
+                Snowfall cm
+                <input id="data-snowfall" type="number" step="0.1" min="0" required />
+              </label>
+              <label>
+                Source
+                <input id="data-source" type="text" value="manual" required />
+              </label>
+              <button type="submit" class="primary-button">Save Data</button>
+            </form>
+            <p id="data-message" class="success-text"></p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
